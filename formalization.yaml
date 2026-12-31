@@ -1,0 +1,100 @@
+version: v0.4
+project:
+  name: The Waldschmidt constant of the Klein configuration
+  description: For the 49 Klein points the numerical test for all coded curves is nonnegative, the
+    Waldschmidt constant is 13/2 and the asymptotic resurgence is 16/13.
+  authors:
+  - Daniel Cahill
+  license: MIT
+  responsible_maintainers:
+  - Daniel Cahill
+classification:
+  arxiv:
+  - math.AG
+  msc2020:
+  - 14C20
+sources:
+- title: The Waldschmidt constant of the Klein configuration
+  authors:
+  - Daniel Cahill
+  id: https://hexagonmath.org/2612.12674v2
+  location: https://hexagonmath.org/2612.12674v2
+  type: paper
+  relationship: formalizes
+  note: Daniel Cahill directed the work. AI contributions are recorded under automation.
+  license: unknown
+  author_endorsement: participated
+- title: Negative curves on symmetric blowups of the projective plane, resurgences, and Waldschmidt
+    constants
+  id: https://doi.org/10.1093/imrn/rnx329
+  type: paper
+  relationship: background
+  note: Bauer and coauthors proposed the numerical class and connected it to the invariants.
+- title: Bounded negativity and arrangements of lines
+  id: https://doi.org/10.1093/imrn/rnu236
+  type: paper
+  relationship: background
+  note: Bauer and coauthors give the arrangement and coordinate background.
+related_formalizations:
+- id: https://hexagonmath.org/src/2612.12674v2
+  relationship: adapts
+  note: The Lean 4.19.0 source was combined into one public module and ported to Lean 4.37.1. The
+    source is the proof closure of NefFinal in the full v2 reproduction archive, SHA-256 f99adda430a674efca0aff9990023257927b6f824c31bd3929a9f51ec77fbc3b.
+    The port updates coefficient and height APIs. Separate audits and additional corollaries are
+    excluded.
+status:
+  scope: The first assertion uses the numerical model of exceptional curves and strict transforms
+    of irreducible homogeneous plane curves. Construction of the blowup as a scheme and its abstract
+    intersection product lie outside this formalization. The other assertions use the actual point
+    ideals, a limit and the eventual noncontainment supremum. The algebraic proof in version two
+    differs from the earlier analytic argument.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1 with Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf. Lean tactics
+      and kernel reduction, Lake builds, axiom inspection and Comparator.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Apple silicon for the port. Earlier hardware not tracked.
+    prompting_notes: Preserve the hypotheses and conclusions of the preprint and verify the port
+      against an isolated statement.
+  spend_usd: not tracked
+  notes: The preprint describes AI assistance with the mathematics, formalization and writing under
+    human direction. It does not specify the original model version. OpenAI Codex (GPT-6) packaged
+    the proof for Lean 4.37.1, prepared the standalone statement and ran local checks. Daniel Cahill
+    directed the research. No independent human peer review or priority determination is claimed.
+fidelity:
+  divergences: The first assertion uses the numerical model of exceptional curves and strict transforms
+    of irreducible homogeneous plane curves. Construction of the blowup as a scheme and its abstract
+    intersection product lie outside this formalization. The other assertions use the actual point
+    ideals, a limit and the eventual noncontainment supremum. The algebraic proof in version two
+    differs from the earlier analytic argument.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated local checks of the named declarations, including Lean and Nanoda replay. No
+    separate human review is asserted.
+alignment:
+  namespace: Klein49
+  statements:
+  - source: Numerical curve criterion and the two asymptotic invariants
+    lean: Klein49.Nef.JetTransfer.klein49_manuscript_assertions
+    module: Solution
+    status: proved
+    note: The first assertion uses the numerical model of exceptional curves and strict transforms
+      of irreducible homogeneous plane curves. Construction of the blowup as a scheme and its abstract
+      intersection product lie outside this formalization. The other assertions use the actual point
+      ideals, a limit and the eventual noncontainment supremum. The algebraic proof in version two
+      differs from the earlier analytic argument.
+acknowledgements: Lean contributors, Mathlib contributors, Comparator and Nanoda developers. Source
+  authors and AI assistance are listed above.
